@@ -51,6 +51,9 @@ cert-manager:
     podLabels:
       <<: *tags
   webhook:
+    image:
+      # v1.15.2 cannot renew its own expired CA; v1.15.3 fixes that
+      tag: v1.15.3
     resources:
       limits:
         cpu: 10m
